@@ -40,7 +40,10 @@ tools/build.py                     checks every entry and writes catalog/
 - `codes`: `code_type` (`gecko`, `ar` or `onframe`) and `lines`, the code as Dolphin's game INIs have it. Optional `settings`.
 - `builtin`: a code Dolphin ships in its own game INI: `code_type` and `code_name`, exactly as there, without the `$` and the `[author]`.
 - `settings`: only `settings`.
-- `riivolution`: `source` (below) and `xml`, the path pattern of the Riivolution XML inside the download.
+- `riivolution`: `source` (below) and `xml`, the path pattern of the Riivolution XML inside the download. Optional `size` (bytes, for the progress bar and the free-space check) and `riivolution_options`.
+  - `riivolution_options`: `[{"section": "...", "option": "...", "choice": 1}]`. Section and option are the names in the XML; `choice` is Riivolution's 1-based number, 0 is off. The app switches these on when it enables the mod. Packs whose XML has no `default=` need it, or nothing is patched. Open the XML and copy the names exactly.
+  - Apps older than the field drop the entry (unknown field), so such entries do not show there.
+  - An entry that points at a "latest" or versioned URL (Retro Rewind: `.../6.13.5-full.zip`) must be bumped at each release of the pack: check `https://update.rwfc.net/RetroRewind/RetroRewindInstall.txt`, then update `url`, `size` and `updated`.
 
 `category`: `widescreen`, `framerate`, `fix`, `graphics`, `controls`, `gameplay`, `cheat`, `translation`, `mod`.
 

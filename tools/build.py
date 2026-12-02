@@ -27,7 +27,8 @@ SOURCES = {"github_release": ["repo", "tag", "asset_pattern"],
 COMMON = {"id": str, "name": str, "title": str, "game_ids": list, "author": str, "licence": str,
           "homepage": str, "notes": str}
 OPTIONAL = {"revisions", "author_url", "updated", "verified", "recommended", "version"}
-MOD = {"kind", "category", "aspect", "settings", "code_type", "lines", "code_name", "source", "xml"}
+MOD = {"kind", "category", "aspect", "settings", "code_type", "lines", "code_name", "source", "xml",
+       "riivolution_options", "size"}
 TEX = {"source", "parts", "size", "sha256", "format", "layout", "textures", "downloads", "folder"}
 HEX = re.compile(r"^[0-9A-Fa-f]{8} [0-9A-Fa-f]{8}$")
 ONFRAME = re.compile(
@@ -112,6 +113,16 @@ def check(entry, textures, bad):
         check_source(entry.get("source") or {}, bad)
         if not linked and not entry.get("xml"):
             bad("no xml")
+        for option in entry.get("riivolution_options", []):
+            choice = option.get("choice") if isinstance(option, dict) else None
+            if (set(option) != {"section", "option", "choice"}
+                    or not all(isinstance(option[k], str) and option[k] for k in ("section", "option"))
+                    or not isinstance(choice, int) or isinstance(choice, bool) or choice < 0):
+                bad(f"riivolution_options entry {option!r}")
+        if "size" in entry and (not isinstance(entry["size"], int) or entry["size"] <= 0):
+            bad("size must be a number of bytes")
+    elif "riivolution_options" in entry or "size" in entry:
+        bad("riivolution_options and size are for kind riivolution")
     if entry.get("category") == "widescreen" and entry.get("aspect") != "16:9":
         bad("a widescreen entry needs aspect 16:9")
     if entry.get("category") == "widescreen" and entry["game_ids"][0][0] == "G":

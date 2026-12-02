@@ -4,7 +4,7 @@ Widescreen patches, fixes, cheats, mods and texture packs for GameCube and Wii g
 
 ## What is here
 
-- 40 entries in [catalog/mods.json](catalog/mods.json): cheats, patches, game settings and 3 mods
+- 43 entries in [catalog/mods.json](catalog/mods.json): cheats, patches, game settings and 6 mods
 - 24 texture packs in [catalog/textures.json](catalog/textures.json)
 - Our own fixes, one folder per game under `games/` (none yet)
 

@@ -15,5 +15,97 @@
   "homepage": "https://wiki.dolphin-emu.org/index.php?title=Mario_Kart_Wii",
   "updated": "2026-11-24",
   "notes": "Ships with Dolphin in this game's INI. Forces 30 FPS in all modes. Do not use with the 60 FPS in Multiplayer code."
+ },
+ {
+  "id": "mkw-retro-rewind",
+  "name": "Retro Rewind",
+  "title": "Mario Kart Wii",
+  "game_ids": [
+   "RMCP01",
+   "RMCE01",
+   "RMCJ01"
+  ],
+  "kind": "riivolution",
+  "category": "mod",
+  "source": {
+   "type": "https",
+   "url": "https://cdn.update.rwfc.net/RetroRewind/zip/6.13.5-full.zip"
+  },
+  "size": 1939393404,
+  "xml": "riivolution/RetroRewind6.xml",
+  "riivolution_options": [
+   {
+    "section": "Retro Rewind",
+    "option": "Pack",
+    "choice": 1
+   }
+  ],
+  "author": "ZPL and the Retro Rewind Team",
+  "licence": "Not stated",
+  "homepage": "https://wiki.tockdom.com/wiki/Retro_Rewind",
+  "updated": "2026-11-06",
+  "notes": "A track pack with the retro tracks of the series, extra battle arenas and a rating system. Not for the Korean disc. The download is about 1.9 GB."
+ },
+ {
+  "id": "mkw-deluxe-x",
+  "name": "Deluxe X",
+  "title": "Mario Kart Wii",
+  "game_ids": [
+   "RMCP01",
+   "RMCE01",
+   "RMCJ01",
+   "RMCK01"
+  ],
+  "kind": "riivolution",
+  "category": "mod",
+  "source": {
+   "type": "gdrive",
+   "file_id": "1S2tBeXvTNEibDfD46-IJiLubc1cRwamJ"
+  },
+  "size": 5635584227,
+  "xml": "riivolution/Deluxe.xml",
+  "riivolution_options": [
+   {
+    "section": "MKW Deluxe",
+    "option": "Pack",
+    "choice": 1
+   }
+  ],
+  "author": "FJRoyet and the Deluxe Team",
+  "licence": "Not stated",
+  "homepage": "https://www.timeextension.com/news/2026/02/one-of-mario-kart-wiis-most-ambitious-and-creative-hacks-just-got-a-new-update-taking-the-total-number-of-tracks-up-to-752",
+  "updated": "2026-02-08",
+  "notes": "Hundreds of custom tracks from other Mario Kart games, plus new features. The download is about 5.6 GB."
+ },
+ {
+  "id": "mkw-deluxe-x-lite",
+  "name": "Deluxe X Lite",
+  "title": "Mario Kart Wii",
+  "game_ids": [
+   "RMCP01",
+   "RMCE01",
+   "RMCJ01",
+   "RMCK01"
+  ],
+  "kind": "riivolution",
+  "category": "mod",
+  "source": {
+   "type": "gdrive",
+   "file_id": "1taXIJ_8wjPnSWr8qhnxa0uKdBDSdK-pU"
+  },
+  "size": 2325784740,
+  "xml": "riivolution/Deluxe.xml",
+  "riivolution_options": [
+   {
+    "section": "MKW Deluxe",
+    "option": "Pack",
+    "choice": 1
+   }
+  ],
+  "author": "FJRoyet and the Deluxe Team",
+  "licence": "Not stated",
+  "homepage": "https://www.timeextension.com/news/2026/02/one-of-mario-kart-wiis-most-ambitious-and-creative-hacks-just-got-a-new-update-taking-the-total-number-of-tracks-up-to-752",
+  "updated": "2026-02-08",
+  "notes": "The smaller Deluxe X download, without the custom music. The download is about 2.3 GB."
  }
 ]

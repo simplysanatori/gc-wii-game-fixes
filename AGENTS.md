@@ -7,7 +7,8 @@ Technical detail kept out of the README: how the repo is laid out and how a fix 
 ```
 entries/mods/<game id>.json        mods, patches and cheats of one game (a list of entries)
 entries/textures/<game id>.json    texture packs of one game (a list of entries)
-catalog/mods.json                  built from entries/ by tools/build.py; what an app reads
+native/<app>.json                  an app's own block over the entries (native/kartframe.json)
+catalog/mods.json                  built from entries/ and native/ by tools/build.py; what an app reads
 catalog/textures.json              the same for texture packs
 games/<game>-<region>/             our own fixes: README.md, AGENTS.md, the code file, images/
 docs/USER_GUIDE.md                 how codes, mods and texture packs are installed
@@ -67,6 +68,45 @@ tools/build.py                     checks every entry and writes catalog/
 {"type": "https", "url": "https://..."}
 {"type": "link"}                     can only be opened in a browser (homepage)
 ```
+
+## native/kartframe.json
+
+KartFrame (native Mario Kart Wii) builds Pulsar packs into its own game; its Mods page lists the packs of this block. tools/build.py checks it against the entries and writes it into catalog/mods.json as top-level `"native": {"kartframe": ...}`, beside `schema` and `mods`, so apps that read only those two keys never see it. It is not a field of an entry: an entry with an unknown field is dropped by older apps.
+
+```
+{"schema": 1, "packs": [pack, ...]}
+```
+
+A pack:
+
+| Field | |
+|---|---|
+| `id` | `[a-z0-9-]`, at most 40, not `base`. KartFrame's folder and profile name: never change it once released |
+| `name` | what the Mods page shows, at most 48 |
+| `game_id` | the disc KartFrame builds it on (`RMCP01`); every edition's entry must list it |
+| `product` | `pulsar` (default) or `retro-rewind` (Retro Rewind's own behaviour) |
+| `status` | `works` or `testing` |
+| `link`, `link_label` | optional: an https page for editions KartFrame cannot download, and its button (at most 40) |
+| `install` | optional, only `{"type": "retro_rewind_feed"}` with product `retro-rewind`: installed and updated from Retro Rewind's own server instead of the entry's zip |
+| `layout` | where the pack's files are, below |
+| `editions` | one or more, in menu order; the first is the default |
+
+`layout` (a pack's, overridden key by key by an edition's): `root` (the pack's folder inside the download, `.` default), `keep` (top folders kept from a zip; `apps/` never is), `code_pul` (the Pulsar Code.pul, from the download's top), `riivolution` (`{"xml", "options"}`, both optional: `xml` is inside `root`, and without it the entry's `xml` is used; `options` as `riivolution_options`, else the entry's; `null` for a pack without Riivolution, such as files from a disc image), `online_only_code_writes` (`0xADDRESS` for 4 bytes or `0xADDRESS+bytes`, at most 4096: code the pack writes only for its online login; KartFrame keeps those writes in memory). Paths are relative, with no `..`.
+
+An edition:
+
+| Field | |
+|---|---|
+| `id`, `name` | `[a-z0-9-]` unique in the pack; the name at most 32 |
+| `tooltip` | optional, at most 100: what sets it apart. Mark what was not checked here `(unverified)` |
+| `entry` | optional: the id of a `riivolution` entry. The download, `size`, `xml`, `riivolution_options` and the version (`version`, else `updated`) come from it, so a bump of the entry is the update |
+| `format` | without `entry`: `riivolution` (default) or `disc` (files from the player's own disc image) |
+| `size` | without `entry`: about how big the player's file is, in bytes |
+| `layout` | optional, as above |
+
+An edition without `entry` is added from the player's own file only. It carries no address of any kind: no source, no download link, never a disc image's. The pack's `link` is a page, never a file.
+
+`--fetch` also opens every pack's `link`.
 
 ## Rules
 

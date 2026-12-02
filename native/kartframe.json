@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "packs": [
+  {
+   "id": "retro-rewind",
+   "name": "Retro Rewind",
+   "game_id": "RMCP01",
+   "product": "retro-rewind",
+   "status": "works",
+   "install": {"type": "retro_rewind_feed"},
+   "layout": {
+    "root": "RetroRewind6",
+    "code_pul": "RetroRewind6/Binaries/Code.pul",
+    "riivolution": {
+     "xml": "xml/RetroRewind6.xml"
+    }
+   },
+   "editions": [
+    {
+     "id": "default",
+     "name": "Retro Rewind",
+     "entry": "mkw-retro-rewind"
+    }
+   ]
+  },
+  {
+   "id": "deluxe-x",
+   "name": "Mario Kart Wii Deluxe",
+   "game_id": "RMCP01",
+   "product": "pulsar",
+   "status": "testing",
+   "link": "https://discord.gg/f4NXh76",
+   "link_label": "Get from the Deluxe Discord",
+   "layout": {
+    "root": ".",
+    "keep": ["mkwdx", "riivolution"],
+    "code_pul": "mkwdx/Binaries/Code.pul",
+    "online_only_code_writes": ["0x800D1518", "0x800EDE84+76", "0x800EE098+88", "0x800EE3A8"]
+   },
+   "editions": [
+    {
+     "id": "purple",
+     "name": "Purple",
+     "tooltip": "Custom music on all tracks (unverified)",
+     "entry": "mkw-deluxe-x"
+    },
+    {
+     "id": "purple-lite",
+     "name": "Purple Lite",
+     "tooltip": "Purple without the custom music (unverified)",
+     "entry": "mkw-deluxe-x-lite"
+    },
+    {
+     "id": "blue",
+     "name": "Blue",
+     "tooltip": "Mario Kart World menus, music and vehicles; Pauline (unverified)",
+     "format": "disc",
+     "size": 4150000000,
+     "layout": {"root": "files", "keep": [], "code_pul": "files/Binaries/Code.pul", "riivolution": null}
+    },
+    {
+     "id": "red",
+     "name": "Red",
+     "tooltip": "New skins and original music on Nintendo tracks (unverified)",
+     "format": "disc",
+     "size": 3960000000,
+     "layout": {"root": "files", "keep": [], "code_pul": "files/Binaries/Code.pul", "riivolution": null}
+    },
+    {
+     "id": "green",
+     "name": "Green",
+     "tooltip": "Kirby and Olimar; Smash-style music (unverified)",
+     "format": "disc",
+     "size": 4020000000,
+     "layout": {"root": "files", "keep": [], "code_pul": "files/Binaries/Code.pul", "riivolution": null}
+    }
+   ]
+  }
+ ]
+}

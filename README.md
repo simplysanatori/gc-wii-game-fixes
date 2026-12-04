@@ -1,6 +1,6 @@
 # GameCube and Wii Game Fixes
 
-Widescreen patches, fixes, cheats, mods and texture packs for GameCube and Wii games in Dolphin. The sister repository of [3DS Game Fixes](https://github.com/simplysanatori/3ds-game-fixes) and [DS and GBA Game Fixes](https://github.com/simplysanatori/ds-gba-game-fixes).
+A repository of mods, texture packs, widescreen patches and cheats for GameCube and Wii games, plus fixes I make for specific games along the way. It works in Dolphin, and [Baiji VR Plus](https://github.com/simplysanatori/BaijiVRPlus) downloads from it. The sister repository of [3DS Game Fixes](https://github.com/simplysanatori/3ds-game-fixes) and [DS and GBA Game Fixes](https://github.com/simplysanatori/ds-gba-game-fixes).
 
 ## What is here
 

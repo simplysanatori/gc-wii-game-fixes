@@ -7,7 +7,7 @@ Technical detail kept out of the README: how the repo is laid out and how a fix 
 ```
 entries/mods/<game id>.json        mods, patches and cheats of one game (a list of entries)
 entries/textures/<game id>.json    texture packs of one game (a list of entries)
-native/<app>.json                  an app's own block over the entries (native/kartframe.json)
+native/<app>.json                  an app's own block over the entries (kartframe.json, botovr.json)
 catalog/mods.json                  built from entries/ and native/ by tools/build.py; what an app reads
 catalog/textures.json              the same for texture packs
 games/<game>-<region>/             our own fixes: README.md, AGENTS.md, the code file, images/
@@ -107,6 +107,20 @@ An edition:
 An edition without `entry` is added from the player's own file only. It carries no address of any kind: no source, no download link, never a disc image's. The pack's `link` is a page, never a file.
 
 `--fetch` also opens every pack's `link`.
+
+## native/botovr.json
+
+Boto VR's Mods list shows these packs in place of their editions' entries: one row, an Edition menu, Add from File and the `link` row. The same packs and editions as KartFrame's block, so both apps offer the same choices. Written into catalog/mods.json as `"native": {"botovr": ...}`; Boto VR builds without it show the entries as before.
+
+```
+{"schema": 1, "packs": [pack, ...]}
+```
+
+A pack: `id` (`[a-z0-9-]`, not an entry's id: Boto VR keeps the chosen edition under it), `name` (at most 48), `link` and `link_label` as KartFrame's, `install` (optional, only `{"type": "retro_rewind_feed"}`: installed from Retro Rewind's own server and updated from it, one edition only), `editions` (one to eight, in menu order; the first is the default).
+
+An edition: `id`, `name` (at most 32), `tooltip` (at most 100), and either `entry` (a `riivolution` entry, in no other edition; its download, size, xml, options and version) or `"format": "disc"` with an optional `size` (the player's own disc image: Boto VR sends the player to Games > Add Folder). It carries no address of any kind. Every pack has at least one edition with an entry.
+
+An entry in an edition stays a normal entry, so apps without packs still list it.
 
 ## Rules
 

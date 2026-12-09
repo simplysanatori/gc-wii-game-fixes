@@ -253,7 +253,81 @@ def check_kartframe(block, entries, bad):
                     bad(f"{where}: online_only_code_writes {write!r} (0xADDRESS or 0xADDRESS+bytes)")
 
 
-NATIVE = {"kartframe": check_kartframe}
+BV_PACK = {"id", "name", "install", "link", "link_label", "editions"}
+BV_EDITION = {"id", "name", "tooltip", "entry", "format", "size"}
+
+
+def check_botovr(block, entries, bad):
+    """native/botovr.json: Boto VR's packs, the same packs and editions as KartFrame's block. An edition
+    names a riivolution entry (its download, size, xml, options and version) or is the player's own
+    disc image ("format": "disc", no entry). It carries no address of any kind."""
+    if set(block) != {"schema", "packs"} or block.get("schema") != 1:
+        bad("botovr: needs exactly schema 1 and packs")
+        return
+    ids, used = set(), set()
+    for pack in block["packs"]:
+        pid = pack.get("id") if isinstance(pack, dict) else None
+        name = f"botovr {pid}"
+        if not isinstance(pid, str) or not ID.match(pid) or len(pid) > 40:
+            bad(f"{name}: id must be [a-z0-9-], at most 40")
+            continue
+        if pid in ids or pid in entries:
+            bad(f"{name}: used twice (packs and entries share ids)")
+        ids.add(pid)
+        for key in pack.keys() - BV_PACK:
+            bad(f"{name}: unknown field {key}")
+        if not isinstance(pack.get("name"), str) or not 0 < len(pack["name"]) <= 48:
+            bad(f"{name}: name is missing or over 48 characters")
+        if "link" in pack and (not isinstance(pack["link"], str) or not pack["link"].startswith("https://")
+                               or not URL.match(pack["link"])):
+            bad(f"{name}: link must be an https address")
+        if "link_label" in pack and ("link" not in pack or not isinstance(pack["link_label"], str)
+                                     or not 0 < len(pack["link_label"]) <= 40):
+            bad(f"{name}: link_label needs a link and at most 40 characters")
+        if "install" in pack and pack["install"] != {"type": "retro_rewind_feed"}:
+            bad(f"{name}: install can only be {{\"type\": \"retro_rewind_feed\"}}")
+        editions = pack.get("editions")
+        if not isinstance(editions, list) or not editions or not 0 < len(editions) <= 8:
+            bad(f"{name}: one to eight editions")
+            continue
+        edition_ids, with_entry = set(), 0
+        for edition in editions:
+            eid = edition.get("id") if isinstance(edition, dict) else None
+            where = f"{name}/{eid}"
+            if not isinstance(eid, str) or not ID.match(eid) or len(eid) > 40 or eid in edition_ids:
+                bad(f"{where}: edition id must be [a-z0-9-], at most 40, unique in the pack")
+                continue
+            edition_ids.add(eid)
+            for key in edition.keys() - BV_EDITION:
+                bad(f"{where}: unknown field {key}")
+            if not isinstance(edition.get("name"), str) or not 0 < len(edition["name"]) <= 32:
+                bad(f"{where}: name is missing or over 32 characters")
+            if "tooltip" in edition and (not isinstance(edition["tooltip"], str) or len(edition["tooltip"]) > 100):
+                bad(f"{where}: tooltip over 100 characters")
+            fmt = edition.get("format", "riivolution")
+            if fmt not in ("riivolution", "disc"):
+                bad(f"{where}: format must be riivolution or disc")
+            if "entry" in edition:
+                with_entry += 1
+                entry = entries.get(edition["entry"])
+                if entry is None or entry.get("kind") != "riivolution":
+                    bad(f"{where}: entry {edition['entry']} is not a riivolution entry")
+                if edition["entry"] in used:
+                    bad(f"{where}: entry {edition['entry']} is in another edition")
+                used.add(edition["entry"])
+                if "size" in edition or fmt != "riivolution":
+                    bad(f"{where}: the size and the format come from the entry")
+            elif fmt == "riivolution":
+                bad(f"{where}: a riivolution edition names its entry")
+            elif "size" in edition and (not isinstance(edition["size"], int) or edition["size"] <= 0):
+                bad(f"{where}: size must be a number of bytes")
+        if not with_entry:
+            bad(f"{name}: at least one edition names an entry")
+        if "install" in pack and (with_entry != 1 or len(editions) != 1):
+            bad(f"{name}: a retro_rewind_feed pack has one edition, with an entry")
+
+
+NATIVE = {"kartframe": check_kartframe, "botovr": check_botovr}
 
 
 def address(source):

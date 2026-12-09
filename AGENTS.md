@@ -114,7 +114,3 @@ An edition without `entry` is added from the player's own file only. It carries 
 - Codes: copied exactly, with their revision. Where the source gives none, `notes` say so.
 - Other people's work: link to the author. A file is copied here only with the author's permission or a licence that allows it. Codes are credited.
 - No game files, and nothing that carries a game's own data.
-
-## How this was made
-
-I started this project and used AI (Claude) to speed up development. I write, review and fix code by hand all the way through, keep the AI's work checked and reined in, and aim to keep the patches as lightweight as possible.
